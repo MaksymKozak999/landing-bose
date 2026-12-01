@@ -10,8 +10,8 @@
     }
 
     @include mq(desktop) {
-      max-width: 1020px;
-      padding-inline: 0;
+      max-width: 1260px;
+      padding-inline: 120px;
       margin-inline: auto;
     }
   }
@@ -29,37 +29,12 @@
     @include mq(desktop) {
       grid-template-columns: repeat(12, 1fr);
     }
-
-    &--debug {
-      position: relative;
-
-      &::after {
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        max-width: 1020px;
-        margin-inline: auto;
-        pointer-events: none;
-        content: '';
-        background: repeating-linear-gradient(
-          to right,
-          rgb(255 0 0 / 10%) 0,
-          rgb(255 0 0 / 10%) calc((100% - 20px) / 2),
-          transparent calc((100% - 20px) / 2),
-          transparent calc((100% - 20px) / 2 + 20px)
-        );
-      }
-    }
   }
 
   .section {
     padding-block: 48px;
 
     @include mq(tablet) {
-      padding-block: 60px;
-    }
-
-    @include mq(desktop) {
       padding-block: 60px;
     }
   }
