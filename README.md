@@ -1,6 +1,6 @@
-# Keepsake — Digital & Branding Agency
+# Bose — Adaptive Audio Landing Page
 
-Адаптивний лендінг цифрової та брендингової агенції **Keepsake**, мігрований на компонентну архітектуру з використанням **Vite**, **Vituum**, **Pug** та модульного **SCSS** за методологією **БЕМ**.
+Адаптивний лендінг преміальної аудіотехніки **Bose**, реалізований на компонентній архітектурі з використанням **Vite**, **Vituum**, **Pug** та модульного **SCSS** за методологією **БЕМ**.
 
 ---
 
@@ -8,9 +8,9 @@
 
 - **Збірка:** [Vite](https://vitejs.dev/) + [Vituum](https://vituum.dev/)
 - **Шаблонізатор:** [Pug](https://pugjs.org/) (layouts, includes, mixins, дані у вигляді масивів об'єктів)
-- **Стилі:** [Sass / SCSS](https://sass-lang.com/) (`@use` / `@forward`, дизайн-токени, функції, міксіни, mobile-first)
-- **Якість коду:** [Stylelint](https://stylelint.io/) (конфігурація `stylelint-config-standard-scss`), [Prettier](https://prettier.io/), [Husky](https://typicode.github.io/husky/) + `lint-staged`
-- **Графіка та медіа:** інлайн SVG-спрайт та адаптивні растрові зображення у форматах **AVIF**, **WebP** і **JPG** (`<picture>`)
+- **Стилі:** [Sass / SCSS](https://sass-lang.com/) (`@use` / `@forward`, дизайн-токени, міксіни, mobile-first)
+- **Якість коду:** [Stylelint](https://stylelint.io/) (`stylelint-config-standard-scss`), [Prettier](https://prettier.io/), [Husky](https://typicode.github.io/husky/) + `lint-staged`
+- **Графіка та медіа:** інлайн SVG-спрайт та адаптивні зображення у форматах **AVIF**, **WebP** і **JPG** (`<picture>`)
 
 ---
 
@@ -61,37 +61,35 @@ npm run preview     # локальний перегляд зібраної ве�
 ## 🧩 Архітектура проєкту
 
 ```text
-landing-keepsake-vite/
-├─ .husky/                   # Git pre-commit хуки (автоматичний запуск lint-staged)
+landing-bose/
+├─ public/
+│  └─ images/                # оптимізовані зображення (AVIF, WebP, JPG)
 ├─ src/
 │  ├─ assets/
-│  │  ├─ fonts/              # локальні шрифти
-│  │  └─ images/             # оптимізовані зображення (AVIF, WebP, JPG)
+│  │  └─ fonts/              # локальні шрифти
 │  ├─ components/
-│  │  ├─ sections/           # секції лендінгу (hero, works, cta, services, stats, clients, journal)
-│  │  ├─ header.pug          # шапка сайту та мобільне меню
-│  │  └─ footer.pug          # підвал сайту з формою підписки
+│  │  ├─ sections/           # секції лендінгу
+│  │  └─ header.pug          # шапка сайту та меню
 │  ├─ data/
-│  │  └─ data.pug            # структуровані дані (навігація, портфоліо, послуги, статистика, блог)
+│  │  └─ data.pug            # структуровані дані (навігація, товари, характеристики)
 │  ├─ includes/
-│  │  ├─ meta.pug            # мета-теги сторінки
-│  │  ├─ fonts.pug           # підключення Google Fonts
-│  │  ├─ head.pug            # секція <head>
+│  │  ├─ head.pug            # секція <head> та мета-теги
 │  │  └─ sprite.pug          # SVG-спрайт іконок
 │  ├─ layouts/
 │  │  └─ main.pug            # базовий шаблон сторінки
 │  ├─ mixins/
 │  │  ├─ icon.pug            # міксін SVG-іконок зі спрайту
-│  │  ├─ btn.pug             # міксін кнопок і посилань
 │  │  ├─ picture.pug         # міксін адаптивних зображень (AVIF / WebP / JPG)
-│  │  └─ work-card.pug       # міксін картки портфоліо
+│  │  └─ product-card.pug    # міксін картки товару
 │  ├─ pages/
 │  │  └─ index.pug           # головна сторінка лендінгу
 │  └─ styles/
-│     ├─ abstracts/          # дизайн-токени (_variables.scss), функції (_functions.scss), міксіни (_mixins.scss)
-│     ├─ base/               # CSS-змінні :root, скидання стилів (_reset.scss) та типографія (_typography.scss)
-│     ├─ layout/             # контейнер (_grid.scss) та відступи секцій (_sections.scss)
+│     ├─ abstracts/          # змінні, функції та міксіни
+│     ├─ base/               # базові стилі та типографіка
 │     ├─ components/         # ізольовані БЕМ-блоки компонентів і секцій
+│     ├─ layout/             # сітка та контейнер
+│     ├─ reset/              # скидання стандартних стилів браузера
+│     ├─ utilities/          # допоміжні класи
 │     └─ main.scss           # єдина точка входу стилів
 ├─ .prettierrc               # налаштування Prettier
 ├─ .stylelintrc.json         # правила Stylelint та БЕМ
