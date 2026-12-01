@@ -88,7 +88,7 @@ landing-keepsake-vite/
 │  ├─ pages/
 │  │  └─ index.pug           # головна сторінка лендінгу
 │  └─ styles/
-│     ├─ utils/              # дизайн-токени (_variables.scss), функції (_functions.scss), міксіни (_mixins.scss)
+│     ├─ abstracts/          # дизайн-токени (_variables.scss), функції (_functions.scss), міксіни (_mixins.scss)
 │     ├─ base/               # CSS-змінні :root, скидання стилів (_reset.scss) та типографія (_typography.scss)
 │     ├─ layout/             # контейнер (_grid.scss) та відступи секцій (_sections.scss)
 │     ├─ components/         # ізольовані БЕМ-блоки компонентів і секцій
@@ -97,12 +97,12 @@ landing-keepsake-vite/
 ├─ .stylelintrc.json         # правила Stylelint та БЕМ
 ├─ package.json              # залежності та npm-скрипти
 └─ vite.config.js            # конфігурація Vite + Vituum
-
-Perfect Pixel Screenshots
-<img width="1105" height="973" alt="Знімок екрана 2026-12-01 о 16 40 57" src="https://github.com/user-attachments/assets/013636a6-6858-4e08-812a-23f508ecf4c7" />
-<img width="674" height="971" alt="Знімок екрана 2026-12-01 о 16 40 13" src="https://github.com/user-attachments/assets/99c34e2d-f550-4605-9c2e-8056f21d6090" />
-<img width="769" height="978" alt="Знімок екрана 2026-12-01 о 16 39 06" src="https://github.com/user-attachments/assets/44ebca98-b944-4025-930c-a015b2b326cf" />
-
-
-
 ```
+
+---
+
+## 📸 Перевірка Pixel Perfect
+
+| Desktop | Tablet | Mobile |
+| :---: | :---: | :---: |
+| <img alt="Desktop Pixel Perfect" src="https://github.com/user-attachments/assets/013636a6-6858-4e08-812a-23f508ecf4c7" /> | <img alt="Tablet Pixel Perfect" src="https://github.com/user-attachments/assets/99c34e2d-f550-4605-9c2e-8056f21d6090" /> | <img alt="Mobile Pixel Perfect" src="https://github.com/user-attachments/assets/44ebca98-b944-4025-930c-a015b2b326cf" /> |
