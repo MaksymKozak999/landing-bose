@@ -7,19 +7,30 @@
     inset: 0;
     z-index: 30;
     overflow-y: auto;
+    visibility: hidden;
     pointer-events: none;
     background-color: var(--color-menu-overlay);
     opacity: 0;
     transform: translateX(100%);
     transition:
       transform $transition-base,
-      opacity $transition-base;
+      opacity $transition-base,
+      visibility $transition-base;
   }
 
-  .menu-toggle:checked ~ .menu {
+  .menu:target {
     pointer-events: auto;
+    visibility: visible;
     opacity: 1;
     transform: translateX(0);
+  }
+
+  .menu-closed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
   }
 
   .menu__inner {
@@ -127,11 +138,5 @@
     border-bottom: 1px solid var(--color-text);
 
     @include focus-ring;
-  }
-
-  .header:has(.menu-toggle:focus-visible) .header__burger,
-  .header:has(.menu-toggle:focus-visible) .menu__close {
-    outline: 2px solid currentcolor;
-    outline-offset: 4px;
   }
 }

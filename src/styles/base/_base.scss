@@ -24,7 +24,7 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  body:has(.menu-toggle:checked) {
+  body:has(.menu:target) {
     overflow: hidden;
   }
 }

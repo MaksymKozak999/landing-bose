@@ -1,11 +1,6 @@
 include ../mixins/icon
 
 header#home.header
-  input#menu-toggle.menu-toggle.visually-hidden(
-    type='checkbox',
-    aria-label='Toggle navigation menu'
-  )
-
   .container.header__bar
     a.header__logo(href='#home', aria-label='Bose home')
       img.header__logo-icon(src='images/Logo.svg', alt='Bose', width='190', height='24')
@@ -15,19 +10,18 @@ header#home.header
         span.header__phone-number= siteData.phoneDisplay
         +icon('phone', 24, 24).header__phone-icon
 
-      label.header__burger(for='menu-toggle')
-        span.visually-hidden Open menu
+      a.header__burger(href='#menu', aria-label='Open menu')
         span.header__burger-line.header__burger-line--top
         span.header__burger-line
         span.header__burger-line.header__burger-line--bottom
 
-  .menu
+  span#menu-closed.menu-closed(aria-hidden='true')
+  #menu.menu
     .container.menu__inner
       .menu__top
         a.menu__logo(href='#home', aria-label='Bose home')
           img.menu__logo-icon(src='images/Logo.svg', alt='Bose', width='190', height='24')
-        label.menu__close(for='menu-toggle')
-          span.visually-hidden Close menu
+        a.menu__close(href='#menu-closed', aria-label='Close menu')
           +icon('close', 24, 24).menu__close-icon
 
       nav.menu__nav(aria-label='Main navigation')
