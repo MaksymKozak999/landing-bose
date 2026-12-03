@@ -10,6 +10,7 @@
 
       @include mq(tablet) {
         gap: 64px;
+        margin-bottom: 64px;
       }
     }
 
@@ -41,7 +42,7 @@
       }
 
       @include mq(desktop) {
-        height: 320px;
+        height: 324px;
       }
 
       &:hover .category__image {
