@@ -12,8 +12,8 @@
     overflow: hidden;
 
     @include mq(tablet) {
-      min-height: 840px;
-      padding-bottom: 40px;
+      min-height: 992px;
+      padding-bottom: 64px;
     }
 
     @include mq(desktop) {
@@ -49,8 +49,8 @@
   }
 
   .hero__waves {
-    width: 32px;
-    height: 38px;
+    width: 48px;
+    height: 58px;
     margin-bottom: 16px;
 
     @include mq(tablet) {
