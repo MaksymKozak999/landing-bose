@@ -2,6 +2,12 @@
 
 @layer components {
   .recommended {
+    padding-top: 64px;
+
+    @include mq(tablet) {
+      padding-top: 120px;
+    }
+
     &__list {
       row-gap: 40px;
     }
