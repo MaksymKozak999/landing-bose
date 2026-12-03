@@ -1,27 +1,13 @@
-<<<<<<< HEAD
-# Bose — Adaptive Audio Landing Page
-
-Адаптивний лендінг преміальної аудіотехніки **Bose**, реалізований на компонентній архітектурі з використанням **Vite**, **Vituum**, **Pug** та модульного **SCSS** за методологією **БЕМ**.
-=======
 # Bose – адаптивний лендінг за макетом Figma
 
 Лабораторна робота №10, **варіант 3: Bose, методологія BEM + `@layer`**.
->>>>>>> 13fe495 (docs: update README)
 
 - Макет: [Figma – BOSE New Version, сторінка `v2 Bose`](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6703-88&p=f&t=tAUceb5DWq1YiU9g-0)
 - Демо: https://maksymkozak999.github.io/landing-bose/
 
 Основа – збірка з лабораторної №9: Vite + Vituum, Pug, SCSS, PostCSS (Autoprefixer + Browserslist), Prettier, Stylelint, husky і lint-staged. JavaScript на сторінці немає: власних скриптів у `dist/index.html` немає, підключено лише CSS. Фреймворки й UI-бібліотеки не використовувались.
 
-<<<<<<< HEAD
-- **Збірка:** [Vite](https://vitejs.dev/) + [Vituum](https://vituum.dev/)
-- **Шаблонізатор:** [Pug](https://pugjs.org/) (layouts, includes, mixins, дані у вигляді масивів об'єктів)
-- **Стилі:** [Sass / SCSS](https://sass-lang.com/) (`@use` / `@forward`, дизайн-токени, міксіни, mobile-first)
-- **Якість коду:** [Stylelint](https://stylelint.io/) (`stylelint-config-standard-scss`), [Prettier](https://prettier.io/), [Husky](https://typicode.github.io/husky/) + `lint-staged`
-- **Графіка та медіа:** інлайн SVG-спрайт та адаптивні зображення у форматах **AVIF**, **WebP** і **JPG** (`<picture>`)
-=======
 ## Команди
->>>>>>> 13fe495 (docs: update README)
 
 Потрібні Node.js 20 або новіший і npm.
 
@@ -61,15 +47,15 @@ landing-bose/
 
 **Дизайн-токени** (`src/styles/abstracts/_variables.scss`, у CSS – custom properties на `:root` у шарі `base`):
 
-| Група       | Значення                                                                                                                                                |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Група       | Значення                                                                                                                                       |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | Кольори     | текст `#292929`, фон `#fff`, поле `#f8f8fa`, плейсхолдер `#7e7e83`, рамка hover `#d5d7de`, кнопка pressed `#111`, фон меню `#e8eff9`, помилка `#d93025` |
-| Шрифт       | Inter (Google Fonts, `display=swap`): 400, 700 і 700 italic – лише ці накреслення                                                                       |
-| Заголовки   | hero – 700 italic 32 / 40 / 48 px, секції – 700 32 / 40 / 48 px, `line-height: 1`, `letter-spacing: -1.5px`                                             |
-| Текст       | 16px / 1.4; абзац «Why buy direct» 16px / 1.68; підписи контактів і поля 14px; меню 22px uppercase, `letter-spacing: 2px`; телефон 12px, 2px            |
-| Радіуси     | кнопки та поля `40px`, textarea `16px`                                                                                                                  |
-| Розміри     | кнопка 56px, поле 48px, textarea 148px, іконки 24px, hero 568 / 840 / 720px, банер 200 / 400 / 460px                                                    |
-| Брейкпоінти | `tablet` 744px, `desktop` 1260px (mobile first, лише через міксин `mq()`)                                                                               |
+| Шрифт       | Inter (Google Fonts, `display=swap`): 400, 700 і 700 italic – лише ці накреслення                                                              |
+| Заголовки   | hero – 700 italic 32 / 40 / 48 px, секції – 700 32 / 40 / 48 px, `line-height: 1`, `letter-spacing: -1.5px`                                   |
+| Текст       | 16px / 1.4; абзац «Why buy direct» 16px / 1.68; підписи контактів і поля 14px; меню 22px uppercase, `letter-spacing: 2px`; телефон 12px, 2px    |
+| Радіуси     | кнопки та поля `40px`, textarea `16px`                                                                                                         |
+| Розміри     | кнопка 56px, поле 48px, textarea 148px, іконки 24px, hero 568 / 840 / 720px, банер 200 / 400 / 460px                                           |
+| Брейкпоінти | `tablet` 744px, `desktop` 1260px (mobile first, лише через міксин `mq()`)                                                                      |
 
 **Ресурси:**
 
@@ -129,50 +115,11 @@ src/styles/
 
 ## Модульна сітка
 
-<<<<<<< HEAD
-```text
-landing-bose/
-├─ public/
-│  └─ images/                # оптимізовані зображення (AVIF, WebP, JPG)
-├─ src/
-│  ├─ assets/
-│  │  └─ fonts/              # локальні шрифти
-│  ├─ components/
-│  │  ├─ sections/           # секції лендінгу
-│  │  └─ header.pug          # шапка сайту та меню
-│  ├─ data/
-│  │  └─ data.pug            # структуровані дані (навігація, товари, характеристики)
-│  ├─ includes/
-│  │  ├─ head.pug            # секція <head> та мета-теги
-│  │  └─ sprite.pug          # SVG-спрайт іконок
-│  ├─ layouts/
-│  │  └─ main.pug            # базовий шаблон сторінки
-│  ├─ mixins/
-│  │  ├─ icon.pug            # міксін SVG-іконок зі спрайту
-│  │  ├─ picture.pug         # міксін адаптивних зображень (AVIF / WebP / JPG)
-│  │  └─ product-card.pug    # міксін картки товару
-│  ├─ pages/
-│  │  └─ index.pug           # головна сторінка лендінгу
-│  └─ styles/
-│     ├─ abstracts/          # змінні, функції та міксіни
-│     ├─ base/               # базові стилі та типографіка
-│     ├─ components/         # ізольовані БЕМ-блоки компонентів і секцій
-│     ├─ layout/             # сітка та контейнер
-│     ├─ reset/              # скидання стандартних стилів браузера
-│     ├─ utilities/          # допоміжні класи
-│     └─ main.scss           # єдина точка входу стилів
-├─ .prettierrc               # налаштування Prettier
-├─ .stylelintrc.json         # правила Stylelint та БЕМ
-├─ package.json              # залежності та npm-скрипти
-└─ vite.config.js            # конфігурація Vite + Vituum
-```
-=======
-| Ширина | Колонки | Gutter | Поля                      |
-| ------ | ------- | ------ | ------------------------- |
-| 320    | 2       | 20px   | 20px                      |
-| 744    | 6       | 24px   | 72px                      |
-| 1260   | 12      | 24px   | 120px (контент до 1020px) |
->>>>>>> 13fe495 (docs: update README)
+| Ширина | Колонки | Gutter | Поля                         |
+| ------ | ------- | ------ | ---------------------------- |
+| 320    | 2       | 20px   | 20px                         |
+| 744    | 6       | 24px   | 72px                         |
+| 1260   | 12      | 24px   | 120px (контент до 1020px)    |
 
 - Сітка – об'єкт `.grid` (CSS Grid) у шарі `layout`: `repeat(2, 1fr)` → `repeat(6, 1fr)` → `repeat(12, 1fr)`, `column-gap` 20 / 24 / 24px. Бічні поля й обмеження ширини задає `.container`: `padding-inline` 20 / 72 / 120px, на 1260 – `max-width: 1260px` і центрування.
 - Елементи стоять по колонках (`grid-column`). Картки Recommended: на всю ширину → `2 / 6` на 744 (зміщення на 1 колонку) → `span 4` на 1260. Кнопка «View all»: `1 / -1` → `2 / 6` → `5 / 9`. «Why buy direct»: `1 / 4` + `4 / 7` на 744, `1 / 6` + `6 / 11` на 1260. Форма й контактна інформація: `1 / 4` + `4 / 7` на 744, `1 / 6` + `8 / 11` на 1260.
@@ -193,9 +140,9 @@ landing-bose/
 
 Скриншоти сторінки з накладеним макетом Figma (PerfectPixel) на ширинах 320, 744 і 1260. Відхилення метрик – не більше 5px.
 
-| 320                                | 744                                | 1260                                 |
-| ---------------------------------- | ---------------------------------- | ------------------------------------ |
-| ![320](docs/pixel-perfect-320.png) | ![744](docs/pixel-perfect-744.png) | ![1260](docs/pixel-perfect-1260.png) |
+| 320                                 | 744                                 | 1260                                  |
+| ----------------------------------- | ----------------------------------- | ------------------------------------- |
+| ![320](docs/pixel-perfect-320.png)  | ![744](docs/pixel-perfect-744.png)  | ![1260](docs/pixel-perfect-1260.png)  |
 
 ## Якість
 
